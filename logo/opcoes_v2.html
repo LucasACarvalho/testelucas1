@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EA;--navy:#15213D;--red:#D8253F;--yel:#F2A900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;background:#E9E2D4;font-family:Poppins,sans-serif;padding:50px;display:flex;flex-direction:column;gap:40px}
+.opt{background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr}
+.opt header{grid-column:1/-1;padding:22px 32px;display:flex;gap:16px;align-items:baseline;border-bottom:1px solid #eee}
+.opt header b{font-size:22px;color:var(--navy)} .opt header span{font-size:16px;color:#6b6b6b}
+.pane{display:grid;place-items:center;height:440px;position:relative}
+.light{background:var(--cream);background-image:linear-gradient(#e9dfd0 1.5px,transparent 1.5px),linear-gradient(90deg,#e9dfd0 1.5px,transparent 1.5px);background-size:60px 60px;--fg:var(--navy);--bg:var(--cream);--acc:var(--red)}
+.dark{background:var(--navy);--fg:var(--cream);--bg:var(--navy);--acc:#EF4A60}
+.small{position:absolute;right:22px;bottom:20px}
+.small .logo{font-size:5px!important}
+.logo{font-size:20px}
+/* B */
+.wm{display:flex;flex-direction:column;align-items:center;font-family:Anton;line-height:.92;color:var(--fg)}
+.wm .l1{font-size:6.2em;letter-spacing:.02em}
+.wm .l2{font-size:6.2em;color:var(--acc);display:flex;align-items:center;letter-spacing:.02em}
+.wm .o{position:relative}
+.wm .o i{position:absolute;left:50%;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%)}
+.tape{font-family:'Courier Prime',monospace;font-weight:700;letter-spacing:.2em;color:var(--navy);background:var(--yel);padding:.5em 1.1em;font-size:1.05em;margin-top:1.1em;box-shadow:0 .25em 0 rgba(0,0,0,.08)}
+/* C boarding pass */
+.bp{display:flex;font-size:1em;filter:drop-shadow(0 .4em 0 rgba(0,0,0,.12))}
+.bp .main,.bp .stub{background:var(--fg);color:var(--bg);padding:1.4em 1.8em;position:relative}
+.bp .main{border-radius:.8em 0 0 .8em;display:flex;flex-direction:column;justify-content:center}
+.bp .main small{font-family:'Courier Prime';font-weight:700;letter-spacing:.25em;font-size:.8em;opacity:.8}
+.bp .main b{font-family:Anton;font-weight:400;font-size:3.6em;line-height:1;letter-spacing:.02em;margin:.15em 0}
+.bp .main b span{color:var(--acc)}
+.bp .route{display:flex;align-items:center;gap:.6em;font-family:'Courier Prime';font-weight:700;font-size:.85em;letter-spacing:.2em}
+.bp .route hr{border:none;border-top:.12em dashed currentColor;width:6em;opacity:.6}
+.bp .stub{border-radius:0 .8em .8em 0;border-left:.18em dashed var(--bg);display:grid;place-items:center;padding:1.2em 1.5em}
+.bp .seal{width:5.4em;height:5.4em;border-radius:50%;border:.22em solid var(--acc);display:grid;place-items:center;transform:rotate(-12deg);text-align:center;color:var(--acc)}
+.bp .seal div{font-family:Anton;font-size:2.4em;line-height:.9}
+.bp .seal small{display:block;font-family:'Courier Prime';font-weight:700;font-size:.17em;letter-spacing:.2em}
+</style></head><body>
+
+<template id="A"><svg class="logo" viewBox="0 0 220 220" style="width:18em">
+ <defs><path id="tA" d="M 38,110 A 72,72 0 0 1 182,110"/><path id="bA" d="M 26,110 A 84,84 0 0 0 194,110"/><clipPath id="cA"><circle cx="110" cy="110" r="33"/></clipPath></defs>
+ <g fill="none" stroke="var(--acc)">
+  <circle cx="110" cy="110" r="104" stroke-width="6"/><circle cx="110" cy="110" r="95" stroke-width="1.6"/>
+  <circle cx="110" cy="110" r="50" stroke-width="5"/><circle cx="110" cy="110" r="33" stroke-width="2"/>
+  <g clip-path="url(#cA)" stroke-width="1.6"><line x1="70" y1="110" x2="150" y2="110"/><line x1="70" y1="96" x2="150" y2="96"/><line x1="70" y1="124" x2="150" y2="124"/><line x1="110" y1="70" x2="110" y2="150"/><ellipse cx="110" cy="110" rx="16" ry="33"/></g>
+ </g>
+ <g fill="var(--acc)">
+  <text font-family="Anton" font-size="27" letter-spacing="3"><textPath href="#tA" startOffset="50%" text-anchor="middle">CARIMBO NO PRATO</textPath></text>
+  <text font-family="Courier Prime" font-weight="700" font-size="11.5" letter-spacing="4"><textPath href="#bA" startOffset="50%" text-anchor="middle">PROVANDO PELO MUNDO</textPath></text>
+  <circle cx="23" cy="110" r="3.2"/><circle cx="197" cy="110" r="3.2"/>
+ </g>
+</svg></template>
+
+<template id="B"><div class="logo wm"><div class="l1">CARIMBO</div><div class="l2">NO PRATO</div><div class="tape">PROVANDO PELO MUNDO</div></div></template>
+
+<template id="C"><div class="logo bp"><div class="main"><small>PASSAGEIRO: SEU ESTÔMAGO</small><b>CARIMBO <span>NO PRATO</span></b><div class="route">CASA<hr>O MUNDO</div></div><div class="stub"><div class="seal"><div>10<small>NOTA</small></div></div></div></div></template>
+
+<template id="D"><svg class="logo" viewBox="0 0 220 220" style="width:15em">
+ <defs><path id="bD" d="M 44,128 A 70,70 0 0 0 176,128"/></defs>
+ <circle cx="110" cy="110" r="104" fill="var(--acc)"/>
+ <circle cx="110" cy="110" r="92" fill="none" stroke="var(--bg)" stroke-width="2" stroke-dasharray="6 6"/>
+ <text x="110" y="128" text-anchor="middle" font-family="Anton" font-size="104" fill="var(--bg)" letter-spacing="2">CP</text>
+ <rect x="44" y="146" width="132" height="24" fill="var(--yel)"/>
+ <text x="110" y="163" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="11" letter-spacing="3" fill="#15213D">PELO MUNDO</text>
+</svg></template>
+
+<script>
+const opts=[
+ ['A','Opção A · Prato-mundo','mesmo carimbo circular, sem textura e sem talheres: o prato no centro vira um globo'],
+ ['B','Opção B · Nome empilhado','o nome em duas linhas na fonte Anton, com a faixa amarela reta embaixo'],
+ ['C','Opção C · Cartão de embarque','bilhete de viagem com o canhoto destacável carimbado com a nota'],
+ ['D','Opção D · Selo “CP”','versão compacta para foto de perfil, ícone do app e marca d’água'],
+];
+for(const [id,t,d] of opts){
+ const tpl=document.getElementById(id).innerHTML;
+ const el=document.createElement('section');el.className='opt';
+ el.innerHTML=`<header><b>${t}</b><span>${d}</span></header><div class="pane light">${tpl}</div><div class="pane dark">${tpl.replace('font-size:','font-size:')}<div class="small">${tpl}</div></div>`;
+ document.body.appendChild(el);
+}
+document.querySelectorAll('.dark > .logo').forEach(e=>e.style.fontSize='14px');
+document.fonts.ready.then(()=>{const c=document.createElement('canvas').getContext('2d');
+document.querySelectorAll('.wm .o').forEach(o=>{const fs=parseFloat(getComputedStyle(o).fontSize);c.font=fs+'px Anton';
+ const m=c.measureText('O'), lm=c.measureText('H');const r=o.getBoundingClientRect();
+ // baseline position inside span: content area centered in line box
+ const asc=m.fontBoundingBoxAscent, desc=m.fontBoundingBoxDescent, lh=r.height;
+ const base=(lh-(asc+desc))/2+asc; const cap=lm.actualBoundingBoxAscent;
+ const i=o.querySelector('i'); i.style.top=(base-cap/2)+'px'; i.style.width=(fs*.075)+'px'; i.style.height=(cap*.42)+'px';});
+});document.body.dataset.ready=1;
+</script></body></html>
