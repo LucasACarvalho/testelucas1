@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Quadro 60 x 70 cm (retrato). 1 px CSS = 0,5 mm. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF5EA;--navy:#15213D;--red:#D8253F;--yel:#F2A900}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:1400px;background:var(--cream);overflow:hidden;font-family:Poppins,sans-serif;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#e9dfd0 1.5px,transparent 1.5px),linear-gradient(90deg,#e9dfd0 1.5px,transparent 1.5px);background-size:100px 100px;background-position:-1px -1px;opacity:.7}
+.border{position:absolute;inset:44px;border:3px solid var(--navy);opacity:.9}
+.border:after{content:"";position:absolute;inset:8px;border:1.5px solid var(--navy);opacity:.6}
+svg{position:absolute;left:0;top:0}
+.top{position:absolute;top:120px;width:100%;text-align:center}
+.top h1{font-family:Anton;font-weight:400;font-size:138px;line-height:1;color:var(--navy);letter-spacing:2px}
+.top h1 span{color:var(--red)}
+.top p{margin-top:16px;font-size:34px;font-weight:500;color:var(--navy)}
+.score{position:absolute;top:1105px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.score small{font-family:'Courier Prime',monospace;font-weight:700;font-size:22px;letter-spacing:6px;color:var(--navy)}
+.dots{display:flex;gap:14px}
+.dots b{width:52px;height:52px;border-radius:50%;border:3px solid var(--navy);display:grid;place-items:center;font-family:Anton;font-weight:400;font-size:26px;color:var(--navy);background:var(--cream)}
+.dots b.hit{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.15) rotate(-6deg)}
+.foot{position:absolute;bottom:86px;width:100%;display:flex;justify-content:center}
+.tape{font-family:'Courier Prime',monospace;font-weight:700;font-size:28px;letter-spacing:5px;color:var(--navy);background:var(--yel);padding:12px 30px;transform:rotate(-1.5deg);box-shadow:0 6px 0 rgba(0,0,0,.08)}
+</style></head><body>
+<div class="grid"></div>
+<div class="border"></div>
+<svg width="1200" height="1400" viewBox="0 0 1200 1400">
+{{DEFS}}
+ <path d="M 60 560 Q 200 420 330 520" fill="none" stroke="#e07a86" stroke-width="3" stroke-dasharray="12 12" opacity=".6"/>
+ <path d="M 870 980 Q 1000 1090 1140 960" fill="none" stroke="#e07a86" stroke-width="3" stroke-dasharray="12 12" opacity=".6"/>
+ <path d="M 880 470 Q 1010 400 1120 470" fill="none" stroke="#e07a86" stroke-width="3" stroke-dasharray="12 12" opacity=".6"/>
+ <path d="M 70 1010 Q 190 1100 320 1000" fill="none" stroke="#e07a86" stroke-width="3" stroke-dasharray="12 12" opacity=".6"/>
+ <circle cx="1120" cy="470" r="10" fill="#D8253F" opacity=".7"/><circle cx="70" cy="1010" r="10" fill="#D8253F" opacity=".7"/>
+ <!-- prato -->
+ <g transform="translate(600,720) scale(1.14)" filter="url(#shadow)">
+  <circle r="300" fill="url(#plate)" stroke="#e2d9cc" stroke-width="2"/>
+  <circle r="292" fill="none" stroke="#D8253F" stroke-width="3" opacity=".35"/>
+  <circle r="214" fill="url(#well)" stroke="#e4dcd0" stroke-width="3"/>
+  <circle r="212" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="10"/>
+  <path d="M -250 -150 A 292 292 0 0 1 120 -268" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+ </g>
+ <g transform="translate(600,720) scale(1.14) rotate(-8)" filter="url(#ink)" fill="#D8253F" stroke="#D8253F" opacity=".95">
+{{STAMP}}
+ </g>
+</svg>
+<div class="top"><h1>CARIMBO <span>NO PRATO</span></h1><p>Comida e viagem pelo mundo, com nota de 0 a 10</p></div>
+<div class="score"><small>A NOTA DE CADA PRATO</small>
+ <div class="dots"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b class="hit">10</b></div></div>
+<div class="foot"><div class="tape">PROVANDO PELO MUNDO · @CARIMBONOPRATO</div></div>
+</body></html>

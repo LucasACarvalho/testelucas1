@@ -1,0 +1,15 @@
+ <defs>
+  <radialGradient id="plate" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset=".8" stop-color="#f7f3ee"/><stop offset="1" stop-color="#e6dfd5"/></radialGradient>
+  <radialGradient id="well" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#fffefc"/><stop offset=".85" stop-color="#f6f1ea"/><stop offset="1" stop-color="#e9e2d8"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="26" dx="10"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+   <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="4" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/>
+   <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9" result="sp"/>
+   <feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/>
+   <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+  <path id="arcTop" d="M -128,0 A 128,128 0 0 1 128,0"/>
+  <path id="arcBot" d="M -150,0 A 150,150 0 0 0 150,0"/>
+  <path id="star" d="M0,-10 L2.9,-3.1 L10,-3.1 L4.3,1.2 L6.5,8.1 L0,4 L-6.5,8.1 L-4.3,1.2 L-10,-3.1 L-2.9,-3.1Z"/>
+ </defs>
