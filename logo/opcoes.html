@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F0E4;--navy:#1B2440;--red:#A8232E;--ink:#1B2440}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1500px;background:#E9E2D4;font-family:Inter,sans-serif;padding:50px;display:flex;flex-direction:column;gap:40px}
+.opt{background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.opt header{grid-column:1/-1;padding:22px 32px;display:flex;gap:16px;align-items:baseline;border-bottom:1px solid #eee}
+.opt header b{font-size:22px;color:var(--navy)}
+.opt header span{font-size:16px;color:#6b6b6b}
+.light{background:var(--cream);display:grid;place-items:center;padding:60px;height:420px;color:var(--navy)}
+.dark{background:var(--navy);display:grid;place-items:center;padding:50px;height:420px;color:var(--cream);position:relative}
+.light svg,.dark svg{width:100%;max-height:300px}
+.small{position:absolute;right:20px;bottom:18px;display:flex;gap:14px;align-items:center}
+.small svg{width:auto;height:44px}
+</style></head><body>
+
+<template id="o1"><!-- Carimbo postal -->
+<svg viewBox="0 0 440 220">
+ <defs>
+  <path id="t1" d="M 42,110 A 68,68 0 0 1 178,110"/>
+  <path id="b1" d="M 31,110 A 79,79 0 0 0 189,110"/>
+ </defs>
+ <g fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M 196 72 C 226 60, 246 84, 276 72 S 326 60, 356 72 S 406 84, 430 72" stroke-width="2.2"/>
+  <path d="M 206 94 C 236 82, 256 106, 286 94 S 336 82, 366 94 S 416 106, 430 98" stroke-width="2.2"/>
+  <path d="M 208 116 C 238 104, 258 128, 288 116 S 338 104, 368 116 S 418 128, 430 120" stroke-width="2.2"/>
+  <path d="M 206 138 C 236 126, 256 150, 286 138 S 336 126, 366 138 S 416 150, 430 142" stroke-width="2.2"/>
+  <path d="M 196 160 C 226 148, 246 172, 276 160 S 326 148, 356 160 S 406 172, 430 164" stroke-width="2.2"/>
+ </g>
+ <circle cx="110" cy="110" r="104" fill="var(--bg)"/>
+ <g fill="none" stroke="currentColor">
+  <circle cx="110" cy="110" r="98" stroke-width="3"/>
+  <circle cx="110" cy="110" r="90" stroke-width="1"/>
+  <circle cx="110" cy="110" r="52" stroke-width="1"/>
+ </g>
+ <g fill="currentColor">
+  <text font-family="Libre Caslon Text" font-size="14" letter-spacing="3.2"><textPath href="#t1" startOffset="50%" text-anchor="middle">CARIMBO NO PRATO</textPath></text>
+  <text font-family="Inter" font-weight="600" font-size="8.5" letter-spacing="3.4"><textPath href="#b1" startOffset="50%" text-anchor="middle">PROVANDO PELO MUNDO</textPath></text>
+  <path d="M 24 110 l 4 -4 l 4 4 l -4 4z M 188 110 l 4 -4 l 4 4 l -4 4z"/>
+  <text x="110" y="126" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="46" fill="var(--accent)">cp</text>
+ </g>
+</svg></template>
+
+<template id="o2"><!-- Wordmark -->
+<svg viewBox="0 0 560 190">
+ <text x="280" y="98" text-anchor="middle" fill="currentColor" font-family="Libre Caslon Display" font-size="78" letter-spacing="-.5">Carimbo<tspan font-family="Libre Caslon Text" font-style="italic" font-size="50" fill="var(--accent)" dx="10" dy="-2">no</tspan><tspan dx="10" dy="2">Prato</tspan></text>
+ <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+  <path d="M 120 132 C 140 124, 152 140, 172 132 S 204 124, 224 132"/>
+  <path d="M 336 132 C 356 124, 368 140, 388 132 S 420 124, 440 132"/>
+ </g>
+ <circle cx="280" cy="132" r="9" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="280" cy="132" r="3" fill="var(--accent)"/>
+ <text x="280" y="172" text-anchor="middle" fill="currentColor" font-family="Inter" font-weight="500" font-size="12" letter-spacing="5.5">PROVANDO PELO MUNDO</text>
+</svg></template>
+
+<template id="o3"><!-- Carimbo de passaporte -->
+<svg viewBox="0 0 380 230">
+ <g fill="none" stroke="currentColor">
+  <rect x="8" y="8" width="364" height="214" rx="22" stroke-width="3.2"/>
+  <rect x="17" y="17" width="346" height="196" rx="15" stroke-width="1"/>
+  <line x1="40" y1="62" x2="340" y2="62" stroke-width="1"/>
+  <line x1="40" y1="168" x2="340" y2="168" stroke-width="1"/>
+ </g>
+ <g fill="currentColor">
+  <text x="190" y="48" text-anchor="middle" font-family="Inter" font-weight="600" font-size="10" letter-spacing="5">PROVANDO PELO MUNDO</text>
+  <text x="190" y="118" text-anchor="middle" font-family="Libre Caslon Display" font-size="52" letter-spacing="7">CARIMBO</text>
+  <text x="190" y="152" text-anchor="middle" font-family="Libre Caslon Text" font-style="italic" font-size="26" fill="var(--accent)">no prato</text>
+  <text x="44" y="198" font-family="Inter" font-weight="600" font-size="10" letter-spacing="4">NOTA</text>
+  <text x="336" y="200" text-anchor="end" font-family="Libre Caslon Text" font-size="22">/ 10</text>
+ </g>
+ <line x1="96" y1="199" x2="284" y2="199" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/>
+</svg></template>
+
+<script>
+const opts=[
+ ['o1','Opção 1 · Carimbo postal','círculo de carimbo de correio com as ondas de “carimbado”; monograma cp no centro'],
+ ['o2','Opção 2 · Logotipo escrito','nome em serifa clássica, “no” em itálico vermelho, prato e ondas como detalhe'],
+ ['o3','Opção 3 · Carimbo de passaporte','formato de carimbo de entrada, com campo “NOTA ___ / 10” para usar nos vídeos'],
+];
+for(const [id,t,d] of opts){
+ const tpl=document.getElementById(id).innerHTML;
+ const el=document.createElement('section');el.className='opt';el.id='sec-'+id;
+ el.innerHTML=`<header><b>${t}</b><span>${d}</span></header>
+  <div class="light" style="--bg:var(--cream);--accent:var(--red)">${tpl}</div>
+  <div class="dark" style="--bg:var(--navy);--accent:#E46A72">${tpl}
+   <div class="small" style="--bg:var(--navy);--accent:#E46A72">${tpl}</div></div>`;
+ document.body.appendChild(el);
+}
+</script>
+</body></html>
