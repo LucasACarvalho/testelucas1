@@ -47,6 +47,7 @@ p{margin:0}
 .tk li time{font-weight:700;font-size:13px;white-space:nowrap;color:var(--mut)}
 .tk li.p{color:var(--post);font-weight:600}.tk li.p time{color:var(--post)}
 .tk li.y{color:var(--yt);font-weight:600}
+.tk li.t{color:var(--mut);font-style:italic}
 .tk.off header{background:var(--mus);color:var(--musInk)}.tk.off header span{color:var(--musInk)}
 .note{font-size:15px;color:var(--mut);border-left:3px solid var(--mus);padding-left:12px;max-width:75ch}
 /* banco */
@@ -78,7 +79,7 @@ td.n{text-align:right;white-space:nowrap}
 .it small{grid-column:2;color:var(--mut);font-size:14px}
 .it.done label,.it.done small{opacity:.45}.it.done label{text-decoration:line-through}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;white-space:nowrap;vertical-align:1px}
-.t-post{color:var(--post)}.t-yt{color:var(--yt)}.t-rec{color:var(--rec)}.t-edit{color:var(--edit)}.t-task{color:var(--mut)}
+.t-post{color:var(--post)}.t-yt{color:var(--yt)}.t-rec{color:var(--rec)}.t-edit{color:var(--edit)}.t-task{color:var(--mut)}.t-story{color:var(--mus)}
 .sub{font-size:14px;font-weight:700;color:var(--mut);margin:4px 0 2px}
 /* ideias */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -107,7 +108,7 @@ footer{color:var(--mut);font-size:14px}
 
 <section class="band hero"><div class="in">
  <h1>Calendário da Mari 2.0</h1>
- <p>Uma rotina que cabe na vida de quem agora vive disso: treino todo dia de manhã, gravação em lote, edição em blocos e um banco de vídeos prontos que cresce toda semana até virar 1 mês de reserva.</p>
+ <p>Uma rotina que cabe na vida de quem agora vive disso: 2 horas de treino todo dia, gravação em lote, edição em blocos e um banco de vídeos prontos que cresce toda semana até virar 1 mês de reserva.</p>
  <div class="nums">
   <div class="num"><b>5 Reels</b><span>por semana no Instagram, Stories todo dia</span></div>
   <div class="num"><b>1 YouTube</b><span>todo sábado; cada Reel também vira Short</span></div>
@@ -121,7 +122,7 @@ footer{color:var(--mut);font-size:14px}
  <h2 id="semana">A semana padrão</h2>
  <p class="lead">Postar todo dia no Instagram <b>não</b> é necessário. 5 Reels bons por semana rendem mais que 7 feitos na correria, e é o ritmo que deixa sobra para encher o banco. O que precisa ser diário são os Stories.</p>
  <div class="week" id="week"></div>
- <p class="note">Os horários de treino e de post são um ponto de partida. Se treinar em outro horário funcionar melhor, troque o treino de lugar e mantenha os blocos de trabalho na mesma ordem. Os horários de post vêm dos seus Insights de 3/dez: segunda, terça e quarta das 18h às 21h são quando seus seguidores mais estão ativos. Por isso a quarta tem post, mesmo sendo dia de rua: deixe agendado e responda os comentários quando voltar. Domingo 21h vem do Painel de 4/nov; confirme se ele ainda aparece na lista.</p>
+ <p class="note">O treino não tem hora fixa: são 2 horas por dia, encaixadas antes, entre ou depois dos blocos. Os blocos de trabalho podem andar no relógio; o que não muda é a ordem da semana e o horário dos posts. Na quarta, treine cedo ou à noite, porque o almoço é da rua. Os horários de post vêm dos seus Insights de 3/dez: segunda, terça e quarta das 18h às 21h são quando seus seguidores mais estão ativos. Por isso a quarta tem post, mesmo sendo dia de rua: deixe agendado e responda os comentários quando voltar. Domingo 21h vem do Painel de 4/nov; confirme se ele ainda aparece na lista.</p>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="in">
@@ -210,24 +211,24 @@ st.c=st.c||{};st.s=st.s||{};st.x=st.x||[];
 const save=()=>{try{localStorage.setItem("mari2",JSON.stringify(st))}catch(e){}};
 
 const DAYS=[
- ["Seg","Planejar e comprar",[["7h","Treino"],["9h","Planejar a semana, roteiros e lista de compras"],["14h","Mercado: ingredientes do lote de terça"],["18h","Postar Reel + Short + TikTok","p"],["18h","30 min respondendo comentários"]]],
- ["Ter","Gravar em casa",[["7h","Treino"],["9h","Lote em casa: 3 a 4 receitas ou testes"],["14h","Humor e fala para a câmera"],["18h","Postar Reel","p"]]],
- ["Qua","Gravar na rua",[["7h","Treino"],["11h30","Restaurante no almoço: 1 YouTube + 2 Reels"],["15h","2º lugar barato ou café, se couber no bolso"],["18h","Postar Reel (agendado): dia mais ativo","p"]]],
- ["Qui","Editar",[["7h","Treino"],["9h","Editar os Reels da semana"],["14h","Editar o YouTube de sábado"],["18h","Postar Reel","p"]]],
- ["Sex","Finalizar e agendar",[["7h","Treino"],["9h","Capas, legendas e agendar a próxima semana"],["14h","Gravação extra: vídeo para o banco"],["","Sem post: sexta é para a reserva"]]],
- ["Sáb","Leve",[["7h","Treino"],["10h","YouTube no ar","y"],["","Stories leves, rolê se tiver"]]],
+ ["Seg","Planejar e comprar",[["2h","Treino, no horário que encaixar","t"],["9h","Planejar a semana, roteiros e lista de compras"],["14h","Mercado: ingredientes do lote de terça"],["18h","Postar Reel + Short + TikTok","p"],["18h","30 min respondendo comentários"]]],
+ ["Ter","Gravar em casa",[["2h","Treino, no horário que encaixar","t"],["9h","Lote em casa: 3 a 4 receitas ou testes"],["14h","Humor e fala para a câmera"],["18h","Postar Reel","p"]]],
+ ["Qua","Gravar na rua",[["2h","Treino, no horário que encaixar","t"],["11h30","Restaurante no almoço: 1 YouTube + 2 Reels"],["15h","2º lugar barato ou café, se couber no bolso"],["18h","Postar Reel (agendado): dia mais ativo","p"]]],
+ ["Qui","Editar",[["2h","Treino, no horário que encaixar","t"],["9h","Editar os Reels da semana"],["14h","Editar o YouTube de sábado"],["18h","Postar Reel","p"]]],
+ ["Sex","Finalizar e agendar",[["2h","Treino, no horário que encaixar","t"],["9h","Capas, legendas e agendar a próxima semana"],["14h","Gravação extra: vídeo para o banco"],["","Sem post: sexta é para a reserva"]]],
+ ["Sáb","Leve",[["2h","Treino, no horário que encaixar","t"],["10h","YouTube no ar","y"],["","Stories leves, rolê se tiver"]]],
  ["Dom","Folga",[["17h","Revisão de 15 min: Insights e banco"],["21h","Postar Reel: pico da semana","p"]]]];
 document.getElementById("week").innerHTML=DAYS.map(([d,s,b])=>`<article class="tk${d==="Dom"?" off":""}"><header><b>${d}</b><span>${s}</span></header><ol>${b.map(([t,x,c])=>`<li class="${c||""}"><time>${t}</time><span>${x}</span></li>`).join("")}</ol></article>`).join("");
 
 // [tipo, título, detalhe]
 const W=[
  ["Esta semana","4 a 6 dez","Arrancar com o que já está pronto e gravar o primeiro lote de Harry Potter.",[
-  ["Sex 4",[["edit","Editar o conteúdo de domingo","Já está gravado."],["post","18h · Sorvetes de Harry Potter","Já está pronto. Pergunte \"qual casa vocês são?\" na legenda."],["task","Escolher o restaurante de quarta (9/dez)",""]]],
+  ["Sex 4",[["edit","Editar o vídeo do restaurante de Harry Potter","Já está gravado. Fica pronto agora e sai no domingo 20/dez."],["post","18h · Sorvetes de Harry Potter","Já está pronto. Pergunte \"qual casa vocês são?\" na legenda."],["task","Escolher o restaurante de quarta (9/dez)",""]]],
   ["Sáb 5",[["rec","Lote Harry Potter em casa","Cerveja amanteigada, feijõezinhos de todos os sabores e sapos de chocolate."]]],
-  ["Dom 6",[["post","21h · O conteúdo de domingo",""],["task","Revisão: mandar prints dos Insights para o Claude",""]]]]],
+  ["Dom 6",[["post","21h · Feijõezinhos de todos os sabores: desafio","Gravado no sábado (5). Melhor com alguém provando junto."],["task","Revisão: mandar prints dos Insights para o Claude",""]]]]],
  ["Semana 1","7 a 13 dez","Harry Potter em alta e começo do Natal.",[
   ["Seg 7",[["post","18h · Cerveja amanteigada caseira","Gancho: \"fiz a bebida de Harry Potter com 4 ingredientes\""]]],
-  ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2) e meme de dezembro",""],["post","18h · Feijõezinhos de todos os sabores: desafio","Melhor com alguém junto provando."]]],
+  ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2), meme de dezembro e \"seu pedido diz sua casa\"",""],["post","18h · Sapos de chocolate caseiros","Gravado no sábado (5)."]]],
   ["Qua 9",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","1 dos Reels vai para o banco."],["post","18h · Meme: eu tentando manter a dieta em dezembro","Deixe agendado antes de sair."]]],
   ["Qui 10",[["edit","Editar Reels + YouTube dos panetones",""],["post","18h · Panetones parte 1",""]]],
   ["Sex 11",[["rec","Extra para o banco: receita fit que parece besteira",""]]],
@@ -235,16 +236,16 @@ const W=[
   ["Dom 13",[["post","21h · Mari testou: restaurante da semana",""]]]]],
  ["Semana 2","14 a 20 dez","Natal útil (que se salva) e aquecimento para a estreia.",[
   ["Seg 14",[["post","18h · Panetones parte 2: o ranking","Peça o favorito nos comentários."]]],
-  ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal, bolo do Hagrid",""],["post","18h · Sapos de chocolate caseiros",""]]],
+  ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal, bolo do Hagrid",""],["post","18h · Seu pedido diz qual é a sua casa de Hogwarts","Humor, gravado na terça (8)."]]],
   ["Qua 16",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","Vai inteiro para o banco."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)","Gravada na terça (15), edição rápida na própria terça à noite."]]],
   ["Qui 17",[["edit","Editar a ceia (YouTube + Reel)",""],["post","18h · A sobremesa que eu levo na ceia","Feita para salvar."]]],
   ["Sex 18",[["rec","Extra: torta de melaço e banquete de Hogwarts","Para a semana da estreia."]]],
   ["Sáb 19",[["yt","10h · YouTube: ceia de Natal com R$ 150 para 6 pessoas","Antes do Natal, quando as pessoas procuram."]]],
-  ["Dom 20",[["post","21h · Bolo de aniversário do Hagrid","\"Happee Birthdae Harry\""]]]]],
+  ["Dom 20",[["post","21h · Restaurante de Harry Potter","Último domingo antes do Natal: depois do dia 25 a atenção vai toda para a série."],["story","Stories: contagem regressiva para a estreia",""]]]]],
  ["Semana 3","21 a 27 dez","Natal e estreia da série no dia 25.",[
   ["Seg 21",[["post","18h · Meme: amigo secreto e confraternização",""],["rec","24h comendo como em Hogwarts","Para o YouTube do dia 26. Pode gravar até o dia 23."]]],
   ["Ter 22",[["post","18h · Rabanada: frigideira × air fryer",""]]],
-  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."],["post","18h · Mari testou do banco",""]]],
+  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."],["post","18h · Bolo de aniversário do Hagrid","\"Happee Birthdae Harry\". Gravado na terça (15), aquece para a estreia."]]],
   ["Qui 24",[["task","Véspera: só Stories","Sem Reel: dia fraco."]]],
   ["Sex 25",[["post","20h · Torta de melaço, a sobremesa favorita do Harry","Dia da estreia: poste já agendado."]]],
   ["Sáb 26",[["yt","10h · YouTube: 24 horas comendo como em Hogwarts","Logo depois da estreia: pico de busca."]]],
@@ -257,7 +258,7 @@ const W=[
   ["Sex 1",[["task","Folga",""]]],
   ["Sáb 2",[["yt","10h · YouTube do banco: Mari testou",""]]],
   ["Dom 3",[["post","21h · Meu 2026 em comida","Fixe esse Reel."],["task","Revisão do mês e plano de janeiro com o Claude",""]]]]]];
-const K={post:"Postar",yt:"YouTube",rec:"Gravar",edit:"Editar",task:"Tarefa"};
+const K={story:"Stories",post:"Postar",yt:"YouTube",rec:"Gravar",edit:"Editar",task:"Tarefa"};
 const items=[];
 document.getElementById("weeks").innerHTML=W.map(([n,d,g,days],wi)=>`<div class="wk"><div class="h"><h3>${n}</h3><span>${d}</span></div><p class="lead">${g}</p><ul class="list">${days.map(([dn,its],di)=>`<li class="sub">${dn}</li>${its.map(([k,t,x],ii)=>{const id=`w${wi}d${di}i${ii}`;items.push(id);const on=!!st.c[id];return `<li class="it${k==="post"||k==="yt"?" post":""}${on?" done":""}"><input type="checkbox" id="${id}"${on?" checked":""}><label for="${id}"><span class="tag t-${k}">${K[k]}</span>${t}</label>${x?`<small>${x}</small>`:""}</li>`}).join("")}`).join("")}</ul></div>`).join("");
 document.getElementById("weeks").addEventListener("change",e=>{const i=e.target;if(i.type!=="checkbox")return;st.c[i.id]=i.checked;i.closest(".it").classList.toggle("done",i.checked);save()});
@@ -266,6 +267,7 @@ document.getElementById("reset").addEventListener("click",()=>{st.c={};save();do
 // ideias: [grupo, título, formato, nota]
 const I=[
  ["Harry Potter","Sorvetes de Harry Potter","Reel","Já gravado. Postar sex 4."],
+ ["Harry Potter","Restaurante de Harry Potter","Reel","Já gravado. Postar dom 20/dez, último domingo antes do Natal."],
  ["Harry Potter","Cerveja amanteigada caseira","Reel","4 ingredientes, rende muito salvamento."],
  ["Harry Potter","Feijõezinhos de todos os sabores: desafio","Reel","Melhor com alguém provando junto."],
  ["Harry Potter","Sapos de chocolate caseiros","Reel","Forma de silicone barata resolve."],
@@ -303,6 +305,7 @@ const STS=[["ideia","Ideia"],["gravado","Gravado"],["pronto","Editado, pronto"],
 const all=()=>I.concat(st.x.map(x=>["Minhas ideias",x.t,x.f,""]));
 const sid=t=>"i:"+t;
 st.s[sid("Sorvetes de Harry Potter")]??="pronto";
+st.s[sid("Restaurante de Harry Potter")]??="gravado";
 let flt="Todas";
 function renderF(){const g=["Todas",...new Set(all().map(i=>i[0]))];document.getElementById("filters").innerHTML=g.map(x=>`<button type="button" aria-pressed="${x===flt}" data-g="${esc(x)}">${esc(x)}</button>`).join("")}
 function renderI(){document.getElementById("ideas").innerHTML=all().filter(i=>flt==="Todas"||i[0]===flt).map(([g,t,f,n])=>{const s=st.s[sid(t)]||"ideia";return `<div class="idea" data-s="${s}"><span class="g">${esc(g)} · ${esc(f)}</span><b>${esc(t)}</b>${n?`<p>${esc(n)}</p>`:""}<select data-t="${esc(t)}" aria-label="Status de ${esc(t)}">${STS.map(([v,l])=>`<option value="${v}"${v===s?" selected":""}>${l}</option>`).join("")}</select></div>`}).join("")}
