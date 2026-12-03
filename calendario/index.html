@@ -121,7 +121,7 @@ footer{color:var(--mut);font-size:14px}
  <h2 id="semana">A semana padrão</h2>
  <p class="lead">Postar todo dia no Instagram <b>não</b> é necessário. 5 Reels bons por semana rendem mais que 7 feitos na correria, e é o ritmo que deixa sobra para encher o banco. O que precisa ser diário são os Stories.</p>
  <div class="week" id="week"></div>
- <p class="note">Os horários de treino e de post são um ponto de partida. Se treinar em outro horário funcionar melhor, troque o treino de lugar e mantenha os blocos de trabalho na mesma ordem. Os horários de post vêm do seu Painel de 4/nov (pico domingo 21h); ajustamos quando você me mandar os Insights novos.</p>
+ <p class="note">Os horários de treino e de post são um ponto de partida. Se treinar em outro horário funcionar melhor, troque o treino de lugar e mantenha os blocos de trabalho na mesma ordem. Os horários de post vêm dos seus Insights de 3/dez: segunda, terça e quarta das 18h às 21h são quando seus seguidores mais estão ativos. Por isso a quarta tem post, mesmo sendo dia de rua: deixe agendado e responda os comentários quando voltar. Domingo 21h vem do Painel de 4/nov; confirme se ele ainda aparece na lista.</p>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="in">
@@ -194,12 +194,12 @@ footer{color:var(--mut);font-size:14px}
    <li>Na semana seguinte, use a sexta à tarde para repor 1 vídeo.</li>
   </ul></div>
   <div class="box"><h3>Sinais de alerta</h3><ul>
-   <li>Banco abaixo de 5 Reels: corte o post de sexta até repor.</li>
+   <li>Banco abaixo de 5 Reels: corte o post de domingo até repor (é o único fora do pico de seg–qua).</li>
    <li>Ficou 2 semanas sem gravar extra: a sexta à tarde vira gravação obrigatória.</li>
    <li>Domingo, na revisão, olhe o contador antes de qualquer outra coisa.</li>
   </ul></div>
  </div>
- <footer>Feito em 3/dez/2026. Marcações e status ficam salvos só neste navegador. Para eu ajustar com números de verdade: prints do Painel profissional do Instagram (últimos 30 dias) e do YouTube Studio.</footer>
+ <footer>Feito em 3/dez/2026, horários ajustados pelos Insights do mesmo dia. Marcações e status ficam salvos só neste navegador. Para eu ajustar com números de verdade: prints do Painel profissional do Instagram (últimos 30 dias) e do YouTube Studio.</footer>
 </div></section>
 
 <script>
@@ -212,9 +212,9 @@ const save=()=>{try{localStorage.setItem("mari2",JSON.stringify(st))}catch(e){}}
 const DAYS=[
  ["Seg","Planejar e comprar",[["7h","Treino"],["9h","Planejar a semana, roteiros e lista de compras"],["14h","Mercado: ingredientes do lote de terça"],["18h","Postar Reel + Short + TikTok","p"],["18h","30 min respondendo comentários"]]],
  ["Ter","Gravar em casa",[["7h","Treino"],["9h","Lote em casa: 3 a 4 receitas ou testes"],["14h","Humor e fala para a câmera"],["18h","Postar Reel","p"]]],
- ["Qua","Gravar na rua",[["7h","Treino"],["11h30","Restaurante no almoço: 1 YouTube + 2 Reels"],["15h","2º lugar barato ou café, se couber no bolso"],["","Sem post: dia de rua"]]],
+ ["Qua","Gravar na rua",[["7h","Treino"],["11h30","Restaurante no almoço: 1 YouTube + 2 Reels"],["15h","2º lugar barato ou café, se couber no bolso"],["18h","Postar Reel (agendado): dia mais ativo","p"]]],
  ["Qui","Editar",[["7h","Treino"],["9h","Editar os Reels da semana"],["14h","Editar o YouTube de sábado"],["18h","Postar Reel","p"]]],
- ["Sex","Finalizar e agendar",[["7h","Treino"],["9h","Capas, legendas e agendar a próxima semana"],["14h","Gravação extra: vídeo para o banco"],["18h","Postar Reel","p"]]],
+ ["Sex","Finalizar e agendar",[["7h","Treino"],["9h","Capas, legendas e agendar a próxima semana"],["14h","Gravação extra: vídeo para o banco"],["","Sem post: sexta é para a reserva"]]],
  ["Sáb","Leve",[["7h","Treino"],["10h","YouTube no ar","y"],["","Stories leves, rolê se tiver"]]],
  ["Dom","Folga",[["17h","Revisão de 15 min: Insights e banco"],["21h","Postar Reel: pico da semana","p"]]]];
 document.getElementById("week").innerHTML=DAYS.map(([d,s,b])=>`<article class="tk${d==="Dom"?" off":""}"><header><b>${d}</b><span>${s}</span></header><ol>${b.map(([t,x,c])=>`<li class="${c||""}"><time>${t}</time><span>${x}</span></li>`).join("")}</ol></article>`).join("");
@@ -228,31 +228,31 @@ const W=[
  ["Semana 1","7 a 13 dez","Harry Potter em alta e começo do Natal.",[
   ["Seg 7",[["post","18h · Cerveja amanteigada caseira","Gancho: \"fiz a bebida de Harry Potter com 4 ingredientes\""]]],
   ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2) e meme de dezembro",""],["post","18h · Feijõezinhos de todos os sabores: desafio","Melhor com alguém junto provando."]]],
-  ["Qua 9",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","1 dos Reels vai para o banco."]]],
+  ["Qua 9",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","1 dos Reels vai para o banco."],["post","18h · Meme: eu tentando manter a dieta em dezembro","Deixe agendado antes de sair."]]],
   ["Qui 10",[["edit","Editar Reels + YouTube dos panetones",""],["post","18h · Panetones parte 1",""]]],
-  ["Sex 11",[["rec","Extra para o banco: receita fit que parece besteira",""],["post","18h · Meme: eu tentando manter a dieta em dezembro",""]]],
+  ["Sex 11",[["rec","Extra para o banco: receita fit que parece besteira",""]]],
   ["Sáb 12",[["yt","10h · YouTube: testei os panetones mais famosos","Ranking completo, 10 a 12 min."]]],
   ["Dom 13",[["post","21h · Mari testou: restaurante da semana",""]]]]],
  ["Semana 2","14 a 20 dez","Natal útil (que se salva) e aquecimento para a estreia.",[
   ["Seg 14",[["post","18h · Panetones parte 2: o ranking","Peça o favorito nos comentários."]]],
   ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal, bolo do Hagrid",""],["post","18h · Sapos de chocolate caseiros",""]]],
-  ["Qua 16",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","Vai inteiro para o banco."]]],
+  ["Qua 16",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","Vai inteiro para o banco."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)","Gravada na terça (15), edição rápida na própria terça à noite."]]],
   ["Qui 17",[["edit","Editar a ceia (YouTube + Reel)",""],["post","18h · A sobremesa que eu levo na ceia","Feita para salvar."]]],
-  ["Sex 18",[["rec","Extra: torta de melaço e banquete de Hogwarts","Para a semana da estreia."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)",""]]],
+  ["Sex 18",[["rec","Extra: torta de melaço e banquete de Hogwarts","Para a semana da estreia."]]],
   ["Sáb 19",[["yt","10h · YouTube: ceia de Natal com R$ 150 para 6 pessoas","Antes do Natal, quando as pessoas procuram."]]],
   ["Dom 20",[["post","21h · Bolo de aniversário do Hagrid","\"Happee Birthdae Harry\""]]]]],
  ["Semana 3","21 a 27 dez","Natal e estreia da série no dia 25.",[
   ["Seg 21",[["post","18h · Meme: amigo secreto e confraternização",""],["rec","24h comendo como em Hogwarts","Para o YouTube do dia 26. Pode gravar até o dia 23."]]],
   ["Ter 22",[["post","18h · Rabanada: frigideira × air fryer",""]]],
-  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."]]],
-  ["Qui 24",[["post","12h · Mari testou do banco ou story de véspera","Dia fraco: post leve."]]],
+  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."],["post","18h · Mari testou do banco",""]]],
+  ["Qui 24",[["task","Véspera: só Stories","Sem Reel: dia fraco."]]],
   ["Sex 25",[["post","20h · Torta de melaço, a sobremesa favorita do Harry","Dia da estreia: poste já agendado."]]],
   ["Sáb 26",[["yt","10h · YouTube: 24 horas comendo como em Hogwarts","Logo depois da estreia: pico de busca."]]],
   ["Dom 27",[["post","21h · O que fazer com a sobra da ceia",""]]]]],
  ["Semana 4","28 dez a 3 jan","Réveillon e começo do banco de verdade.",[
   ["Seg 28",[["post","18h · Comidas do episódio 1 que eu testei","Reaja ao que aparecer na série."]]],
   ["Ter 29",[["rec","Lote em casa: 4 Reels atemporais para o banco",""],["post","18h · Comidas da sorte do Réveillon","Lentilha, romã, uva."]]],
-  ["Qua 30",[["rec","Volta ao mundo sem sair de SP, ep. 1","YouTube + 2 Reels, vai para o banco."]]],
+  ["Qua 30",[["rec","Volta ao mundo sem sair de SP, ep. 1","YouTube + 2 Reels, vai para o banco."],["post","18h · Mari testou do banco",""]]],
   ["Qui 31",[["post","12h · Meme de Réveillon",""]]],
   ["Sex 1",[["task","Folga",""]]],
   ["Sáb 2",[["yt","10h · YouTube do banco: Mari testou",""]]],
