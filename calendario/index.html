@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendário da Mari 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: caloroso e direto, uma agenda de cozinha de quem vive disso agora
+   IDEA: a comanda da cozinha: cada dia é um pedido com horários pendurados
+   PICTURE: a semana padrão em 7 comandas, logo no topo
+   COLOUR and TYPE: tomate dominante, mostarda de apoio, fundo branco; Young Serif + Outfit
+   LAYOUT: faixa tomate com a resposta, semana, banco, 4 semanas, ideias, YouTube */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#170f0d);--ink:light-dark(#22140f,#f7ece7);--mut:light-dark(#6e5a52,#bba59b);
+ --line:light-dark(#efe2dc,#352521);--card:light-dark(#fff,#211613);--soft:light-dark(#fbf3ef,#241815);
+ --tom:#cf3429;--tomInk:#fff;--mus:light-dark(#f3b61f,#f6c443);--musInk:#2a1a05;
+ --yt:light-dark(#b4231a,#ff8a7f);--rec:light-dark(#1f5fbf,#8db6ff);--edit:light-dark(#5b5048,#d2c4bc);--post:light-dark(#cf3429,#ff8a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px}
+p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.hero{background:var(--tom);color:var(--tomInk)}
+.hero p{max-width:68ch;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:6px}
+.num{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px}
+.num b{display:block;font-family:"Young Serif",serif;font-size:30px;font-weight:400;line-height:1.1}
+.num span{font-size:14px;opacity:.92}
+.lead{color:var(--mut);max-width:70ch}
+.scroll{overflow-x:auto}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:99px}
+.nav a:hover{border-color:var(--tom)}
+/* comandas */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media(max-width:980px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.week{grid-template-columns:1fr}}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:4px 4px 14px 14px;padding:0 0 12px;box-shadow:0 6px 16px -10px rgba(60,20,10,.35);display:flex;flex-direction:column}
+.tk header{background:var(--soft);border-bottom:2px dashed var(--line);padding:10px 12px}
+.tk header b{font-family:"Young Serif",serif;font-weight:400;font-size:22px;display:block}
+.tk header span{font-size:13px;color:var(--mut)}
+.tk ol{list-style:none;margin:0;padding:8px 12px 0;display:flex;flex-direction:column;gap:7px}
+.tk li{display:grid;grid-template-columns:44px 1fr;gap:6px;font-size:14px;line-height:1.35}
+.tk li time{font-weight:700;font-size:13px;white-space:nowrap;color:var(--mut)}
+.tk li.p{color:var(--post);font-weight:600}.tk li.p time{color:var(--post)}
+.tk li.y{color:var(--yt);font-weight:600}
+.tk.off header{background:var(--mus);color:var(--musInk)}.tk.off header span{color:var(--musInk)}
+.note{font-size:15px;color:var(--mut);border-left:3px solid var(--mus);padding-left:12px;max-width:75ch}
+/* banco */
+.bank{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+@media(max-width:800px){.bank{grid-template-columns:1fr}}
+.meter{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.mrow{display:flex;flex-direction:column;gap:6px}
+.mrow .top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.mrow .top span:last-child{white-space:nowrap}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tom);border-radius:99px;transition:width .4s}
+.bar.y i{background:var(--mus)}
+.verdict{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+/* semanas */
+.wk{border-top:3px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.wk .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.wk .h span{color:var(--mut);font-size:14px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:28px 1fr;gap:4px 8px;align-items:start;padding:6px 8px;border-radius:10px}
+.it.post{background:var(--soft)}
+.it input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--tom);cursor:pointer}
+.it label{cursor:pointer;font-weight:600;font-size:15px}
+.it small{grid-column:2;color:var(--mut);font-size:14px}
+.it.done label,.it.done small{opacity:.45}.it.done label{text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.t-post{color:var(--post)}.t-yt{color:var(--yt)}.t-rec{color:var(--rec)}.t-edit{color:var(--edit)}.t-task{color:var(--mut)}
+.sub{font-size:14px;font-weight:700;color:var(--mut);margin:4px 0 2px}
+/* ideias */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button,.btn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.idea .g{font-size:13px;color:var(--mut);font-weight:600}
+.idea b{font-size:16px;line-height:1.3}
+.idea p{font-size:14px;color:var(--mut)}
+.idea select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 10px;margin-top:auto}
+.idea[data-s=pronto]{border-color:var(--tom);box-shadow:inset 4px 0 0 var(--tom)}
+.idea[data-s=gravado]{box-shadow:inset 4px 0 0 var(--rec)}
+.idea[data-s=postado]{opacity:.5}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1 1 220px;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.add select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+footer{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+
+<section class="band hero"><div class="in">
+ <h1>Calendário da Mari 2.0</h1>
+ <p>Uma rotina que cabe na vida de quem agora vive disso: treino todo dia de manhã, gravação em lote, edição em blocos e um banco de vídeos prontos que cresce toda semana até virar 1 mês de reserva.</p>
+ <div class="nums">
+  <div class="num"><b>5 Reels</b><span>por semana no Instagram, Stories todo dia</span></div>
+  <div class="num"><b>1 YouTube</b><span>todo sábado; cada Reel também vira Short</span></div>
+  <div class="num"><b>3 dias</b><span>de gravação: terça em casa, quarta na rua, sexta à tarde extra</span></div>
+  <div class="num"><b>20 + 4</b><span>Reels e YouTubes no banco: a meta de 1 mês de reserva</span></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <nav class="nav scroll"><a href="#semana">Semana padrão</a><a href="#banco">Banco de reserva</a><a href="#plano">Próximas 4 semanas</a><a href="#ideias">Ideias</a><a href="#youtube">YouTube</a><a href="#imprevisto">Dia de imprevisto</a></nav>
+ <h2 id="semana">A semana padrão</h2>
+ <p class="lead">Postar todo dia no Instagram <b>não</b> é necessário. 5 Reels bons por semana rendem mais que 7 feitos na correria, e é o ritmo que deixa sobra para encher o banco. O que precisa ser diário são os Stories.</p>
+ <div class="week" id="week"></div>
+ <p class="note">Os horários de treino e de post são um ponto de partida. Se treinar em outro horário funcionar melhor, troque o treino de lugar e mantenha os blocos de trabalho na mesma ordem. Os horários de post vêm do seu Painel de 4/nov (pico domingo 21h); ajustamos quando você me mandar os Insights novos.</p>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+ <h2 id="banco">O banco de reserva</h2>
+ <div class="bank">
+  <div class="meter" aria-live="polite">
+   <div class="mrow"><div class="top"><span>Reels prontos no banco</span><span id="mR">0 de 20</span></div><div class="bar"><i id="bR"></i></div></div>
+   <div class="mrow"><div class="top"><span>YouTubes prontos no banco</span><span id="mY">0 de 4</span></div><div class="bar y"><i id="bY"></i></div></div>
+   <p class="verdict" id="verdict"></p>
+   <p style="font-size:14px;color:var(--mut)">Conta sozinho: é só mudar o status das ideias lá embaixo para "Editado, pronto". Fica salvo neste navegador.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+   <p><b>A conta:</b> você grava ~8 Reels por semana e posta 5. Sobram 3 por semana para o banco. Cada restaurante rende 1 YouTube + 2 Reels, então a rua sai mais barata do que parece.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Quando</th><th>Meta do banco</th><th>O que significa</th></tr></thead>
+    <tbody>
+     <tr><td>Dezembro</td><td class="n">até 5 Reels</td><td>Natal e Harry Potter vão direto ao ar, não guardam</td></tr>
+     <tr><td>Fim de janeiro</td><td class="n">10 Reels + 2 YT</td><td>2 semanas de folga garantidas</td></tr>
+     <tr><td>Fim de fevereiro</td><td class="n">20 Reels + 4 YT</td><td>1 mês de reserva: meta batida</td></tr>
+    </tbody></table></div>
+   <p class="note">Só entra no banco o que não vence: Mari testou, receitas, guias, humor do dia a dia. Conteúdo de data (Natal, estreia, Réveillon) se posta na hora.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2 id="plano">As próximas 4 semanas</h2>
+ <p class="lead">Dezembro inteiro surfa Natal e a estreia da série de Harry Potter em 25/12. A maior parte é feita em casa e gasta pouco: um restaurante por semana, no máximo.</p>
+ <div id="weeks" style="display:flex;flex-direction:column;gap:40px"></div>
+ <button class="btn" id="reset" type="button" style="align-self:flex-start">Desmarcar tudo</button>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+ <h2 id="ideias">Banco de ideias</h2>
+ <p class="lead">Marque o status de cada ideia conforme anda. "Editado, pronto" conta para o banco de reserva. Pode adicionar as suas.</p>
+ <div class="filters" id="filters"></div>
+ <form class="add" id="addForm">
+  <input id="newIdea" placeholder="Nova ideia, ex.: testei o pastel mais famoso da feira" aria-label="Nova ideia">
+  <select id="newFmt" aria-label="Formato"><option>Reel</option><option>YouTube</option></select>
+  <button class="btn" type="submit">Adicionar</button>
+ </form>
+ <div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2 id="youtube">YouTube: caminho para monetizar</h2>
+ <div class="grid2">
+  <div class="box"><h3>As metas</h3><ul>
+   <li><b>1.000 inscritos</b> e mais um destes dois:</li>
+   <li><b>4.000 horas</b> de exibição em vídeos longos nos últimos 12 meses, ou</li>
+   <li><b>10 milhões de views</b> em Shorts nos últimos 90 dias.</li>
+   <li>Confira o seu progresso em YouTube Studio, aba Ganhar dinheiro: os números exatos podem mudar.</li>
+  </ul></div>
+  <div class="box"><h3>Como chegar lá</h3><ul>
+   <li><b>Vídeo longo de 8 a 15 minutos</b> todo sábado: é o que soma horas.</li>
+   <li><b>Todo Reel vira Short</b> no mesmo dia: é o que traz inscritos.</li>
+   <li>Séries com nome fixo (Mari testou, Volta ao mundo sem sair de SP) fazem a pessoa ver o próximo.</li>
+   <li>No fim do vídeo, aponte para outro vídeo seu. Na tela final, a mesma coisa.</li>
+   <li>Título e capa decidem o clique: faça 2 capas e escolha antes de postar.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="in">
+ <h2 id="imprevisto">Dia de imprevisto</h2>
+ <div class="grid2">
+  <div class="box"><h3>Não deu para gravar ou editar</h3><ul>
+   <li>Puxe do banco o vídeo pronto mais antigo e poste no horário normal.</li>
+   <li>Não tente recuperar a gravação perdida na mesma semana: o banco existe para isso.</li>
+   <li>Na semana seguinte, use a sexta à tarde para repor 1 vídeo.</li>
+  </ul></div>
+  <div class="box"><h3>Sinais de alerta</h3><ul>
+   <li>Banco abaixo de 5 Reels: corte o post de sexta até repor.</li>
+   <li>Ficou 2 semanas sem gravar extra: a sexta à tarde vira gravação obrigatória.</li>
+   <li>Domingo, na revisão, olhe o contador antes de qualquer outra coisa.</li>
+  </ul></div>
+ </div>
+ <footer>Feito em 3/dez/2026. Marcações e status ficam salvos só neste navegador. Para eu ajustar com números de verdade: prints do Painel profissional do Instagram (últimos 30 dias) e do YouTube Studio.</footer>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem("mari2")||"{}")}catch(e){}
+st.c=st.c||{};st.s=st.s||{};st.x=st.x||[];
+const save=()=>{try{localStorage.setItem("mari2",JSON.stringify(st))}catch(e){}};
+
+const DAYS=[
+ ["Seg","Planejar e comprar",[["7h","Treino"],["9h","Planejar a semana, roteiros e lista de compras"],["14h","Mercado: ingredientes do lote de terça"],["18h","Postar Reel + Short + TikTok","p"],["18h","30 min respondendo comentários"]]],
+ ["Ter","Gravar em casa",[["7h","Treino"],["9h","Lote em casa: 3 a 4 receitas ou testes"],["14h","Humor e fala para a câmera"],["18h","Postar Reel","p"]]],
+ ["Qua","Gravar na rua",[["7h","Treino"],["11h30","Restaurante no almoço: 1 YouTube + 2 Reels"],["15h","2º lugar barato ou café, se couber no bolso"],["","Sem post: dia de rua"]]],
+ ["Qui","Editar",[["7h","Treino"],["9h","Editar os Reels da semana"],["14h","Editar o YouTube de sábado"],["18h","Postar Reel","p"]]],
+ ["Sex","Finalizar e agendar",[["7h","Treino"],["9h","Capas, legendas e agendar a próxima semana"],["14h","Gravação extra: vídeo para o banco"],["18h","Postar Reel","p"]]],
+ ["Sáb","Leve",[["7h","Treino"],["10h","YouTube no ar","y"],["","Stories leves, rolê se tiver"]]],
+ ["Dom","Folga",[["17h","Revisão de 15 min: Insights e banco"],["21h","Postar Reel: pico da semana","p"]]]];
+document.getElementById("week").innerHTML=DAYS.map(([d,s,b])=>`<article class="tk${d==="Dom"?" off":""}"><header><b>${d}</b><span>${s}</span></header><ol>${b.map(([t,x,c])=>`<li class="${c||""}"><time>${t}</time><span>${x}</span></li>`).join("")}</ol></article>`).join("");
+
+// [tipo, título, detalhe]
+const W=[
+ ["Esta semana","4 a 6 dez","Arrancar com o que já está pronto e gravar o primeiro lote de Harry Potter.",[
+  ["Sex 4",[["edit","Editar o conteúdo de domingo","Já está gravado."],["post","18h · Sorvetes de Harry Potter","Já está pronto. Pergunte \"qual casa vocês são?\" na legenda."],["task","Escolher o restaurante de quarta (9/dez)",""]]],
+  ["Sáb 5",[["rec","Lote Harry Potter em casa","Cerveja amanteigada, feijõezinhos de todos os sabores e sapos de chocolate."]]],
+  ["Dom 6",[["post","21h · O conteúdo de domingo",""],["task","Revisão: mandar prints dos Insights para o Claude",""]]]]],
+ ["Semana 1","7 a 13 dez","Harry Potter em alta e começo do Natal.",[
+  ["Seg 7",[["post","18h · Cerveja amanteigada caseira","Gancho: \"fiz a bebida de Harry Potter com 4 ingredientes\""]]],
+  ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2) e meme de dezembro",""],["post","18h · Feijõezinhos de todos os sabores: desafio","Melhor com alguém junto provando."]]],
+  ["Qua 9",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","1 dos Reels vai para o banco."]]],
+  ["Qui 10",[["edit","Editar Reels + YouTube dos panetones",""],["post","18h · Panetones parte 1",""]]],
+  ["Sex 11",[["rec","Extra para o banco: receita fit que parece besteira",""],["post","18h · Meme: eu tentando manter a dieta em dezembro",""]]],
+  ["Sáb 12",[["yt","10h · YouTube: testei os panetones mais famosos","Ranking completo, 10 a 12 min."]]],
+  ["Dom 13",[["post","21h · Mari testou: restaurante da semana",""]]]]],
+ ["Semana 2","14 a 20 dez","Natal útil (que se salva) e aquecimento para a estreia.",[
+  ["Seg 14",[["post","18h · Panetones parte 2: o ranking","Peça o favorito nos comentários."]]],
+  ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal, bolo do Hagrid",""],["post","18h · Sapos de chocolate caseiros",""]]],
+  ["Qua 16",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","Vai inteiro para o banco."]]],
+  ["Qui 17",[["edit","Editar a ceia (YouTube + Reel)",""],["post","18h · A sobremesa que eu levo na ceia","Feita para salvar."]]],
+  ["Sex 18",[["rec","Extra: torta de melaço e banquete de Hogwarts","Para a semana da estreia."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)",""]]],
+  ["Sáb 19",[["yt","10h · YouTube: ceia de Natal com R$ 150 para 6 pessoas","Antes do Natal, quando as pessoas procuram."]]],
+  ["Dom 20",[["post","21h · Bolo de aniversário do Hagrid","\"Happee Birthdae Harry\""]]]]],
+ ["Semana 3","21 a 27 dez","Natal e estreia da série no dia 25.",[
+  ["Seg 21",[["post","18h · Meme: amigo secreto e confraternização",""],["rec","24h comendo como em Hogwarts","Para o YouTube do dia 26. Pode gravar até o dia 23."]]],
+  ["Ter 22",[["post","18h · Rabanada: frigideira × air fryer",""]]],
+  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."]]],
+  ["Qui 24",[["post","12h · Mari testou do banco ou story de véspera","Dia fraco: post leve."]]],
+  ["Sex 25",[["post","20h · Torta de melaço, a sobremesa favorita do Harry","Dia da estreia: poste já agendado."]]],
+  ["Sáb 26",[["yt","10h · YouTube: 24 horas comendo como em Hogwarts","Logo depois da estreia: pico de busca."]]],
+  ["Dom 27",[["post","21h · O que fazer com a sobra da ceia",""]]]]],
+ ["Semana 4","28 dez a 3 jan","Réveillon e começo do banco de verdade.",[
+  ["Seg 28",[["post","18h · Comidas do episódio 1 que eu testei","Reaja ao que aparecer na série."]]],
+  ["Ter 29",[["rec","Lote em casa: 4 Reels atemporais para o banco",""],["post","18h · Comidas da sorte do Réveillon","Lentilha, romã, uva."]]],
+  ["Qua 30",[["rec","Volta ao mundo sem sair de SP, ep. 1","YouTube + 2 Reels, vai para o banco."]]],
+  ["Qui 31",[["post","12h · Meme de Réveillon",""]]],
+  ["Sex 1",[["task","Folga",""]]],
+  ["Sáb 2",[["yt","10h · YouTube do banco: Mari testou",""]]],
+  ["Dom 3",[["post","21h · Meu 2026 em comida","Fixe esse Reel."],["task","Revisão do mês e plano de janeiro com o Claude",""]]]]]];
+const K={post:"Postar",yt:"YouTube",rec:"Gravar",edit:"Editar",task:"Tarefa"};
+const items=[];
+document.getElementById("weeks").innerHTML=W.map(([n,d,g,days],wi)=>`<div class="wk"><div class="h"><h3>${n}</h3><span>${d}</span></div><p class="lead">${g}</p><ul class="list">${days.map(([dn,its],di)=>`<li class="sub">${dn}</li>${its.map(([k,t,x],ii)=>{const id=`w${wi}d${di}i${ii}`;items.push(id);const on=!!st.c[id];return `<li class="it${k==="post"||k==="yt"?" post":""}${on?" done":""}"><input type="checkbox" id="${id}"${on?" checked":""}><label for="${id}"><span class="tag t-${k}">${K[k]}</span>${t}</label>${x?`<small>${x}</small>`:""}</li>`}).join("")}`).join("")}</ul></div>`).join("");
+document.getElementById("weeks").addEventListener("change",e=>{const i=e.target;if(i.type!=="checkbox")return;st.c[i.id]=i.checked;i.closest(".it").classList.toggle("done",i.checked);save()});
+document.getElementById("reset").addEventListener("click",()=>{st.c={};save();document.querySelectorAll("#weeks .it").forEach(li=>{li.classList.remove("done");li.querySelector("input").checked=false})});
+
+// ideias: [grupo, título, formato, nota]
+const I=[
+ ["Harry Potter","Sorvetes de Harry Potter","Reel","Já gravado. Postar sex 4."],
+ ["Harry Potter","Cerveja amanteigada caseira","Reel","4 ingredientes, rende muito salvamento."],
+ ["Harry Potter","Feijõezinhos de todos os sabores: desafio","Reel","Melhor com alguém provando junto."],
+ ["Harry Potter","Sapos de chocolate caseiros","Reel","Forma de silicone barata resolve."],
+ ["Harry Potter","Bolo de aniversário do Hagrid","Reel","\"Happee Birthdae Harry\" em glacê rosa."],
+ ["Harry Potter","Torta de melaço, a favorita do Harry","Reel","Para o dia da estreia."],
+ ["Harry Potter","24 horas comendo como em Hogwarts","YouTube","Café, almoço, banquete. Publicar 26/dez."],
+ ["Harry Potter","Comidas do episódio 1 que eu testei","Reel","Depende do episódio: gravar dia 26."],
+ ["Harry Potter","Seu pedido diz qual é a sua casa","Reel","Humor, texto na tela."],
+ ["Natal","Panetones mais famosos: partes 1 e 2","Reel","Também vira o YouTube de 12/dez."],
+ ["Natal","Testei os panetones mais famosos","YouTube","Ranking completo."],
+ ["Natal","Ceia de Natal com R$ 150 para 6 pessoas","YouTube","Gera 1 Reel de corte."],
+ ["Natal","A sobremesa que eu levo na ceia","Reel","Feita para salvar."],
+ ["Natal","Rabanada: frigideira × air fryer","Reel",""],
+ ["Natal","Meme: dieta em dezembro","Reel",""],
+ ["Natal","Meme: amigo secreto e confra","Reel",""],
+ ["Natal","O que fazer com a sobra da ceia","Reel","Post do dia 27."],
+ ["Natal","Comidas da sorte do Réveillon","Reel",""],
+ ["Reserva","Mari testou: restaurante indicado pelos seguidores","Reel","Série fixa. Use a caixinha de indicações."],
+ ["Reserva","Mari testou: prato mais caro × mais barato","Reel","Gera debate nos comentários."],
+ ["Reserva","Onde comer até R$ 40 em São Bernardo","Reel","Guia: o tipo de post que mais se salva."],
+ ["Reserva","Ranking de coxinha do ABC","Reel","Rende série: pastel, hambúrguer, açaí."],
+ ["Reserva","Pedi o mais bem avaliado do delivery","Reel","Sem sair de casa."],
+ ["Reserva","Testei a comida viral do TikTok","Reel","Sempre tem uma nova."],
+ ["Reserva","Receita fit que parece besteira","Reel","Ponte com o público fitness."],
+ ["Reserva","Mercadinho oriental parte 3","Reel","A série já funcionou."],
+ ["Reserva","Comida de R$ 10 × R$ 50","Reel",""],
+ ["Reserva","Meme: só uma fatia","Reel","Molde do viral de setembro."],
+ ["Reserva","Rodízio vale a pena?","YouTube","Mari testou longo."],
+ ["Reserva","Gastei R$ 50 em comida de rua","YouTube",""],
+ ["Viagem sem viajar","Volta ao mundo sem sair de SP, ep. 1: Liberdade","YouTube","Viagem gastronômica sem passagem. Cada episódio gera 2 Reels."],
+ ["Viagem sem viajar","Volta ao mundo, ep. 2: Bom Retiro (Coreia)","YouTube",""],
+ ["Viagem sem viajar","Volta ao mundo, ep. 3: comida árabe","YouTube",""],
+ ["Viagem sem viajar","Comida de cada estado sem sair do ABC","Reel","Série curta: um estado por vídeo."]];
+const STS=[["ideia","Ideia"],["gravado","Gravado"],["pronto","Editado, pronto"],["postado","Postado"]];
+const all=()=>I.concat(st.x.map(x=>["Minhas ideias",x.t,x.f,""]));
+const sid=t=>"i:"+t;
+st.s[sid("Sorvetes de Harry Potter")]??="pronto";
+let flt="Todas";
+function renderF(){const g=["Todas",...new Set(all().map(i=>i[0]))];document.getElementById("filters").innerHTML=g.map(x=>`<button type="button" aria-pressed="${x===flt}" data-g="${esc(x)}">${esc(x)}</button>`).join("")}
+function renderI(){document.getElementById("ideas").innerHTML=all().filter(i=>flt==="Todas"||i[0]===flt).map(([g,t,f,n])=>{const s=st.s[sid(t)]||"ideia";return `<div class="idea" data-s="${s}"><span class="g">${esc(g)} · ${esc(f)}</span><b>${esc(t)}</b>${n?`<p>${esc(n)}</p>`:""}<select data-t="${esc(t)}" aria-label="Status de ${esc(t)}">${STS.map(([v,l])=>`<option value="${v}"${v===s?" selected":""}>${l}</option>`).join("")}</select></div>`}).join("")}
+function meter(){let r=0,y=0;all().forEach(([g,t,f])=>{if(st.s[sid(t)]==="pronto"){f==="YouTube"?y++:r++}});
+ document.getElementById("mR").textContent=`${r} de 20`;document.getElementById("mY").textContent=`${y} de 4`;
+ document.getElementById("bR").style.width=Math.min(100,r/20*100)+"%";document.getElementById("bY").style.width=Math.min(100,y/4*100)+"%";
+ const wk=(r/5).toFixed(1).replace(".",",");
+ document.getElementById("verdict").textContent=r>=20&&y>=4?"1 mês de reserva. Meta batida.":r<5?`Banco curto: ${wk} semana de Reels. Prioridade é a gravação extra de sexta.`:`Você tem ${wk} semanas de Reels guardadas.`}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;flt=b.dataset.g;renderF();renderI()});
+document.getElementById("ideas").addEventListener("change",e=>{const s=e.target;if(s.tagName!=="SELECT")return;st.s[sid(s.dataset.t)]=s.value;s.closest(".idea").dataset.s=s.value;save();meter()});
+document.getElementById("addForm").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("newIdea").value.trim();if(!v)return;st.x.push({t:v,f:document.getElementById("newFmt").value});document.getElementById("newIdea").value="";save();renderF();renderI();meter()});
+renderF();renderI();meter();
+}
+</script>
+</body></html>
