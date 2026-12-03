@@ -150,7 +150,7 @@ footer{color:var(--mut);font-size:14px}
 
 <section class="band"><div class="in">
  <h2 id="plano">As próximas 4 semanas</h2>
- <p class="lead">Dezembro inteiro surfa Natal e a estreia da série de Harry Potter em 25/12. A maior parte é feita em casa e gasta pouco: um restaurante por semana, no máximo.</p>
+ <p class="lead">Dezembro mistura Natal, verão e comida do dia a dia, com no máximo 2 posts de Harry Potter por semana. O restaurante de Harry Potter sai no domingo 20, último antes do Natal. A maior parte é feita em casa e gasta pouco: um restaurante por semana, no máximo.</p>
  <div id="weeks" style="display:flex;flex-direction:column;gap:40px"></div>
  <button class="btn" id="reset" type="button" style="align-self:flex-start">Desmarcar tudo</button>
 </div></section>
@@ -222,38 +222,39 @@ document.getElementById("week").innerHTML=DAYS.map(([d,s,b])=>`<article class="t
 
 // [tipo, título, detalhe]
 const W=[
- ["Esta semana","4 a 6 dez","Arrancar com o que já está pronto e gravar o primeiro lote de Harry Potter.",[
-  ["Sex 4",[["edit","Editar o vídeo do restaurante de Harry Potter","Já está gravado. Fica pronto agora e sai no domingo 20/dez."],["post","18h · Sorvetes de Harry Potter","Já está pronto. Pergunte \"qual casa vocês são?\" na legenda."],["task","Escolher o restaurante de quarta (9/dez)",""]]],
-  ["Sáb 5",[["rec","Lote Harry Potter em casa","Cerveja amanteigada, feijõezinhos de todos os sabores e sapos de chocolate."]]],
-  ["Dom 6",[["post","21h · Feijõezinhos de todos os sabores: desafio","Gravado no sábado (5). Melhor com alguém provando junto."],["task","Revisão: mandar prints dos Insights para o Claude",""]]]]],
- ["Semana 1","7 a 13 dez","Harry Potter em alta e começo do Natal.",[
-  ["Seg 7",[["post","18h · Cerveja amanteigada caseira","Gancho: \"fiz a bebida de Harry Potter com 4 ingredientes\""]]],
-  ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2), meme de dezembro e \"seu pedido diz sua casa\"",""],["post","18h · Sapos de chocolate caseiros","Gravado no sábado (5)."]]],
+ ["Esta semana","3 a 6 dez","Postar o que já está pronto e gravar o primeiro lote em casa. Harry Potter: 1 post.",[
+  ["Qui 3",[["post","18h · Sorvetes de Harry Potter","Já está gravado: sai hoje. Quinta está no horário bom e sexta não tem post. Pergunte \"qual casa vocês são?\" na legenda."]]],
+  ["Sex 4",[["edit","Editar o conteúdo de domingo","Já está gravado."],["task","Escolher o restaurante de quarta (9/dez)",""],["task","Reservar o restaurante de Harry Potter para quarta 16/dez",""]]],
+  ["Sáb 5",[["rec","Lote em casa","Feijõezinhos de todos os sabores, cerveja amanteigada, comida viral do TikTok e picolé caseiro de fruta."]]],
+  ["Dom 6",[["post","21h · O conteúdo de domingo","Já gravado, editado na sexta."],["task","Revisão: mandar mais prints dos Insights para o Claude",""]]]]],
+ ["Semana 1","7 a 13 dez","Começo do Natal, verão e o primeiro Mari testou. Harry Potter: 1 post.",[
+  ["Seg 7",[["post","18h · Feijõezinhos de todos os sabores: desafio","Gravado no sábado (5). Melhor com alguém provando junto."]]],
+  ["Ter 8",[["rec","Lote em casa: panetones (partes 1 e 2) e meme de dezembro",""],["post","18h · Testei a comida viral do TikTok","Gravada no sábado (5)."]]],
   ["Qua 9",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","1 dos Reels vai para o banco."],["post","18h · Meme: eu tentando manter a dieta em dezembro","Deixe agendado antes de sair."]]],
   ["Qui 10",[["edit","Editar Reels + YouTube dos panetones",""],["post","18h · Panetones parte 1",""]]],
-  ["Sex 11",[["rec","Extra para o banco: receita fit que parece besteira",""]]],
+  ["Sex 11",[["rec","Extra para o banco: o que eu como num dia (de quem perdeu 25 kg)",""]]],
   ["Sáb 12",[["yt","10h · YouTube: testei os panetones mais famosos","Ranking completo, 10 a 12 min."]]],
   ["Dom 13",[["post","21h · Mari testou: restaurante da semana",""]]]]],
- ["Semana 2","14 a 20 dez","Natal útil (que se salva) e aquecimento para a estreia.",[
+ ["Semana 2","14 a 20 dez","Natal útil (que se salva) e o restaurante de Harry Potter no último domingo antes do Natal. Harry Potter: 2 posts.",[
   ["Seg 14",[["post","18h · Panetones parte 2: o ranking","Peça o favorito nos comentários."]]],
-  ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal, bolo do Hagrid",""],["post","18h · Seu pedido diz qual é a sua casa de Hogwarts","Humor, gravado na terça (8)."]]],
-  ["Qua 16",[["rec","Restaurante: Mari testou (1 YouTube + 2 Reels)","Vai inteiro para o banco."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)","Gravada na terça (15), edição rápida na própria terça à noite."]]],
-  ["Qui 17",[["edit","Editar a ceia (YouTube + Reel)",""],["post","18h · A sobremesa que eu levo na ceia","Feita para salvar."]]],
-  ["Sex 18",[["rec","Extra: torta de melaço e banquete de Hogwarts","Para a semana da estreia."]]],
+  ["Ter 15",[["rec","Lote em casa: ceia com R$ 150, sobremesa de Natal e 1 vídeo para o banco",""],["post","18h · Cerveja amanteigada caseira","Gravada no sábado (5). Gancho: \"fiz a bebida de Harry Potter com 4 ingredientes\"."]]],
+  ["Qua 16",[["rec","Restaurante de Harry Potter","Grave para Reel e, se render, para o YouTube também."],["post","18h · Ceia de Natal com R$ 150 (corte do YouTube)","Edição rápida na terça à noite. Deixe agendado."]]],
+  ["Qui 17",[["edit","Editar o restaurante de Harry Potter e a ceia",""],["post","18h · A sobremesa que eu levo na ceia","Feita para salvar."]]],
+  ["Sex 18",[["rec","Extra: torta de melaço","Para o dia 25."]]],
   ["Sáb 19",[["yt","10h · YouTube: ceia de Natal com R$ 150 para 6 pessoas","Antes do Natal, quando as pessoas procuram."]]],
   ["Dom 20",[["post","21h · Restaurante de Harry Potter","Último domingo antes do Natal: depois do dia 25 a atenção vai toda para a série."],["story","Stories: contagem regressiva para a estreia",""]]]]],
- ["Semana 3","21 a 27 dez","Natal e estreia da série no dia 25.",[
+ ["Semana 3","21 a 27 dez","Natal e estreia da série no dia 25. Harry Potter: 2 (torta no dia 25 e YouTube no dia 26).",[
   ["Seg 21",[["post","18h · Meme: amigo secreto e confraternização",""],["rec","24h comendo como em Hogwarts","Para o YouTube do dia 26. Pode gravar até o dia 23."]]],
   ["Ter 22",[["post","18h · Rabanada: frigideira × air fryer",""]]],
-  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."],["post","18h · Bolo de aniversário do Hagrid","\"Happee Birthdae Harry\". Gravado na terça (15), aquece para a estreia."]]],
-  ["Qui 24",[["task","Véspera: só Stories","Sem Reel: dia fraco."]]],
+  ["Qua 23",[["edit","Editar tudo até o Natal e agendar","Quarta sem rua: semana de festa."],["post","18h · Mari testou do banco",""]]],
+  ["Qui 24",[["story","Véspera: só Stories","Sem Reel: dia fraco."]]],
   ["Sex 25",[["post","20h · Torta de melaço, a sobremesa favorita do Harry","Dia da estreia: poste já agendado."]]],
   ["Sáb 26",[["yt","10h · YouTube: 24 horas comendo como em Hogwarts","Logo depois da estreia: pico de busca."]]],
   ["Dom 27",[["post","21h · O que fazer com a sobra da ceia",""]]]]],
- ["Semana 4","28 dez a 3 jan","Réveillon e começo do banco de verdade.",[
+ ["Semana 4","28 dez a 3 jan","Réveillon e começo do banco de verdade. Harry Potter: 1 post.",[
   ["Seg 28",[["post","18h · Comidas do episódio 1 que eu testei","Reaja ao que aparecer na série."]]],
   ["Ter 29",[["rec","Lote em casa: 4 Reels atemporais para o banco",""],["post","18h · Comidas da sorte do Réveillon","Lentilha, romã, uva."]]],
-  ["Qua 30",[["rec","Volta ao mundo sem sair de SP, ep. 1","YouTube + 2 Reels, vai para o banco."],["post","18h · Mari testou do banco",""]]],
+  ["Qua 30",[["rec","Volta ao mundo sem sair de SP, ep. 1","YouTube + 2 Reels, vai para o banco."],["post","18h · Picolé caseiro de fruta para o calor","Gravado no sábado (5)."]]],
   ["Qui 31",[["post","12h · Meme de Réveillon",""]]],
   ["Sex 1",[["task","Folga",""]]],
   ["Sáb 2",[["yt","10h · YouTube do banco: Mari testou",""]]],
@@ -266,8 +267,8 @@ document.getElementById("reset").addEventListener("click",()=>{st.c={};save();do
 
 // ideias: [grupo, título, formato, nota]
 const I=[
- ["Harry Potter","Sorvetes de Harry Potter","Reel","Já gravado. Postar sex 4."],
- ["Harry Potter","Restaurante de Harry Potter","Reel","Já gravado. Postar dom 20/dez, último domingo antes do Natal."],
+ ["Harry Potter","Sorvetes de Harry Potter","Reel","Já gravado. Postar hoje, qui 3, às 18h."],
+ ["Harry Potter","Restaurante de Harry Potter","Reel","Gravar qua 16, postar dom 20/dez: último domingo antes do Natal."],
  ["Harry Potter","Cerveja amanteigada caseira","Reel","4 ingredientes, rende muito salvamento."],
  ["Harry Potter","Feijõezinhos de todos os sabores: desafio","Reel","Melhor com alguém provando junto."],
  ["Harry Potter","Sapos de chocolate caseiros","Reel","Forma de silicone barata resolve."],
@@ -300,12 +301,24 @@ const I=[
  ["Viagem sem viajar","Volta ao mundo sem sair de SP, ep. 1: Liberdade","YouTube","Viagem gastronômica sem passagem. Cada episódio gera 2 Reels."],
  ["Viagem sem viajar","Volta ao mundo, ep. 2: Bom Retiro (Coreia)","YouTube",""],
  ["Viagem sem viajar","Volta ao mundo, ep. 3: comida árabe","YouTube",""],
- ["Viagem sem viajar","Comida de cada estado sem sair do ABC","Reel","Série curta: um estado por vídeo."]];
+ ["Viagem sem viajar","Comida de cada estado sem sair do ABC","Reel","Série curta: um estado por vídeo."],
+ ["Verão","Picolé caseiro de fruta para o calor","Reel","Barato, rápido, muito salvável."],
+ ["Verão","Ranking de açaí do ABC","Reel","Série de ranking, rende 2 ou 3 partes."],
+ ["Verão","Sorveterias artesanais: qual vale o preço?","Reel",""],
+ ["Verão","3 drinks sem álcool para o calor","Reel","Também serve para o Réveillon."],
+ ["Verão","Comida de praia em casa: milho, pastel, camarão","Reel",""],
+ ["Reserva","O que eu como num dia (de quem perdeu 25 kg)","Reel","Ponte com o público fitness, sem ser fitness."],
+ ["Reserva","Marca do mercado × marca famosa: teste às cegas","Reel","Barato e gera debate."],
+ ["Reserva","Pedi o prato mais estranho do cardápio","Reel",""],
+ ["Reserva","Receitas de 3 ingredientes","Reel","Vira série."],
+ ["Reserva","Ranking de café da manhã de padaria","Reel",""],
+ ["Reserva","Sushi barato × sushi caro","YouTube","Segue a linha do seu vídeo de restaurante japonês."],
+ ["Reserva","Comi com R$ 20 o dia inteiro","YouTube","Desafio que prende até o fim."],
+ ["Reserva","O mesmo prato em 3 deliverys","Reel",""]];
 const STS=[["ideia","Ideia"],["gravado","Gravado"],["pronto","Editado, pronto"],["postado","Postado"]];
 const all=()=>I.concat(st.x.map(x=>["Minhas ideias",x.t,x.f,""]));
 const sid=t=>"i:"+t;
 st.s[sid("Sorvetes de Harry Potter")]??="pronto";
-st.s[sid("Restaurante de Harry Potter")]??="gravado";
 let flt="Todas";
 function renderF(){const g=["Todas",...new Set(all().map(i=>i[0]))];document.getElementById("filters").innerHTML=g.map(x=>`<button type="button" aria-pressed="${x===flt}" data-g="${esc(x)}">${esc(x)}</button>`).join("")}
 function renderI(){document.getElementById("ideas").innerHTML=all().filter(i=>flt==="Todas"||i[0]===flt).map(([g,t,f,n])=>{const s=st.s[sid(t)]||"ideia";return `<div class="idea" data-s="${s}"><span class="g">${esc(g)} · ${esc(f)}</span><b>${esc(t)}</b>${n?`<p>${esc(n)}</p>`:""}<select data-t="${esc(t)}" aria-label="Status de ${esc(t)}">${STS.map(([v,l])=>`<option value="${v}"${v===s?" selected":""}>${l}</option>`).join("")}</select></div>`}).join("")}
